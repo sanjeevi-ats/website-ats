@@ -1,0 +1,609 @@
+@import url('https://fonts.googleapis.com/css2?family=Lora:wght@400;700&family=Montserrat:wght@400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+/* ─────────────────────────────────────────
+   CSS Custom Properties — AnnaiTech Design System (zeb.co inspired)
+   ───────────────────────────────────────── */
+:root {
+  --purple: #8E2DE2;
+  --purple-dark: #6A1CB0;
+  --purple-light: rgba(142, 45, 226, 0.15);
+  --bg: #000000;
+  --bg-card: #111111;
+  --bg-light: #F5F4F0;
+  --border: rgba(142, 45, 226, 0.25);
+  --border-light: rgba(0, 0, 0, 0.1);
+  --text-primary: #FFFFFF;
+  --text-dark: #111111;
+  --text-muted: rgba(255, 255, 255, 0.55);
+  --text-muted-dark: rgba(0, 0, 0, 0.55);
+}
+
+@theme inline {
+  --color-background: var(--bg);
+  --color-foreground: #ffffff;
+  --font-sans: 'Montserrat', sans-serif;
+  --font-serif: 'Lora', serif;
+}
+
+/* ─────────────────────────────────────────
+   Base Styles
+   ───────────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text-primary);
+  font-family: 'Montserrat', sans-serif;
+  overflow-x: hidden;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: 'Lora', serif;
+}
+
+/* ─────────────────────────────────────────
+   Purple Accent Utilities
+   ───────────────────────────────────────── */
+.purple-btn {
+  background: var(--purple);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border-radius: 9999px;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.purple-btn:hover {
+  background: var(--purple-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 24px rgba(142, 45, 226, 0.4);
+}
+
+/* Solid purple nav CTA — replaces ghost outline */
+.purple-btn-outline {
+  background: var(--purple);
+  color: #ffffff;
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  border: none;
+  border-radius: 9999px;
+  transition: background 0.2s, transform 0.2s, box-shadow 0.2s;
+}
+
+.purple-btn-outline:hover {
+  background: var(--purple-dark);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 20px rgba(142, 45, 226, 0.45);
+}
+
+/* Legacy gradient — kept for any remaining gradient usages */
+.ats-gradient-text {
+  background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.ats-gradient-bg {
+  background: linear-gradient(135deg, #8E2DE2 0%, #4A00E0 100%);
+}
+
+/* ─────────────────────────────────────────
+   Section Utilities
+   ───────────────────────────────────────── */
+.section-padding {
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+}
+
+.section-light {
+  background-color: var(--bg-light);
+  color: var(--text-dark);
+}
+
+/* Alternating very-dark-grey for visual rhythm */
+.section-alt {
+  background-color: #0A0A0A;
+}
+
+.container-lg {
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 1.5rem;
+  padding-right: 1.5rem;
+}
+
+/* ─────────────────────────────────────────
+   Glassmorphism Card (dark context)
+   ───────────────────────────────────────── */
+.glass-card {
+  background: rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+}
+
+/* Dark card (solid) */
+.dark-card {
+  background: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.dark-card:hover {
+  border-color: rgba(142, 45, 226, 0.35);
+  box-shadow: 0 0 0 1px rgba(142, 45, 226, 0.15), 0 8px 32px rgba(142, 45, 226, 0.12);
+  transform: translateY(-2px);
+}
+
+/* Light bordered card */
+.light-card {
+  background: #ffffff;
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  border-radius: 16px;
+  transition: border-color 0.25s, box-shadow 0.25s, transform 0.25s;
+}
+
+.light-card:hover {
+  border-color: rgba(142, 45, 226, 0.4);
+  box-shadow: 0 8px 32px rgba(142, 45, 226, 0.1);
+  transform: translateY(-2px);
+}
+
+/* ─────────────────────────────────────────
+   Announcement Bar
+   ───────────────────────────────────────── */
+.announcement-bar {
+  background: linear-gradient(90deg, #c0392b 0%, #8E2DE2 50%, #e67e22 100%);
+  position: relative;
+  z-index: 60;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: #ffffff;
+}
+
+/* ─────────────────────────────────────────
+   Navigation
+   ───────────────────────────────────────── */
+.nav-dark {
+  background: #000000;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.nav-scrolled {
+  background: rgba(0, 0, 0, 0.95);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(142, 45, 226, 0.15);
+}
+
+/* Nav link hover: purple bottom border */
+.nav-link {
+  position: relative;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nav-link:hover {
+  color: #ffffff !important;
+  border-bottom-color: rgba(142, 45, 226, 0.6) !important;
+}
+
+/* ─────────────────────────────────────────
+   Form Input Focus Styles
+   ───────────────────────────────────────── */
+.form-input {
+  background: #1A1A1A;
+  border: 1.5px solid rgba(142, 45, 226, 0.2);
+  color: #ffffff;
+  border-radius: 12px;
+  transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
+}
+
+.form-input::placeholder {
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--purple);
+  background: #1F1F1F;
+  box-shadow: 0 0 0 3px rgba(142, 45, 226, 0.15);
+}
+
+/* ─────────────────────────────────────────
+   Hero Carousel
+   ───────────────────────────────────────── */
+.hero-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.7s ease-in-out;
+  pointer-events: none;
+}
+
+.hero-slide.active {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* ─────────────────────────────────────────
+   Industry Card
+   ───────────────────────────────────────── */
+.industry-card {
+  background: #ffffff; /* Pure white for contrast */
+  border: 2px solid #e5e7eb; /* Soft gray border */
+  border-radius: 20px;
+  padding: 1.75rem;
+  min-width: 240px;
+  transition: all 0.3s ease;
+}
+
+.industry-card:hover {
+  border-color: #8E2DE2; /* Purple */
+  transform: translateY(-6px);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 0 0 2px rgba(142, 45, 226, 0.15);
+}
+
+/* .industry-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 2rem;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+} */
+
+/* White */
+/* ..industry-card {
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  border: 2px solid;
+  transition: all 0.3s ease;
+} */
+
+/* .industry-card {
+  position: relative;
+  background: #ffffff;
+  border-radius: 20px;
+  padding: 1.75rem;
+  border: 3px solid transparent;
+  background-clip: padding-box;
+} */
+
+.valuesss-card {
+  position: relative; /* Required for ::before positioning */
+  border: 2px solid #e5e7eb; /* Soft gray border by default */
+  border-radius: 20px;
+  padding: 1.75rem;
+  min-width: 240px;
+  transition: all 0.3s ease;
+  background: #fff; /* optional background */
+  overflow: hidden; /* ensures pseudo-element stays inside */
+}
+
+/* Hover effect */
+.valuesss-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 0 0 2px rgba(142, 45, 226, 0.15);
+}
+
+/* Gradient border appears only on hover */
+.valuesss-card:hover::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 23px;
+  background: linear-gradient(
+    270deg,
+    #ffffff,
+    #8E2DE2,
+    #FF6A00,
+    #FFD700,
+    #ffffff
+  );
+  background-size: 400% 400%;
+  animation: gradientBorder 8s linear infinite;
+  z-index: -1;
+}
+
+/* Gradient animation */
+@keyframes gradientBorder {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+ @keyframes dotMove {
+      0% { transform: translateY(0) translateX(0); }
+      25% { transform: translateY(-10px) translateX(10px); }
+      50% { transform: translateY(10px) translateX(-10px); }
+      75% { transform: translateY(-5px) translateX(5px); }
+      100% { transform: translateY(0) translateX(0); }
+    }
+    .animate-dot {
+      animation-name: dotMove;
+      animation-iteration-count: infinite;
+      animation-timing-function: ease-in-out;
+    }
+.problemStats-card{
+   background: #ffffff; /* Pure white for contrast */
+  border: 2px solid #e5e7eb; /* Soft gray border */
+  border-radius: 20px;
+  padding: 1.75rem;
+  min-width: 240px;
+margin: revert-layer;
+    transition: all 0.3s ease;
+}
+.problemStats-card:hover{
+  border-color: #8E2DE2; /* Purple */
+  transform: translateY(-6px);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 0 0 2px rgba(142, 45, 226, 0.15);
+}
+
+.problemStats-card::before{
+    content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 23px;
+  background: linear-gradient(
+    270deg,
+    #ffffff,
+    #8E2DE2,
+    #FF6A00,
+    #FFD700,
+    #ffffff
+  );
+  background-size: 400% 400%;
+  animation: gradientBorder 8s linear infinite;
+  z-index: -1;
+}
+
+.industry-card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 23px;
+  background: linear-gradient(
+    270deg,
+    #ffffff,
+    #8E2DE2,
+    #FF6A00,
+    #FFD700,
+    #ffffff
+  );
+  background-size: 400% 400%;
+  animation: gradientBorder 8s linear infinite;
+  z-index: -1;
+}
+
+@keyframes gradientBorder {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 400% 50%; }
+}
+
+.service-card {
+  background: #ffffff; /* Pure white for contrast */
+  border: 2px solid #e5e7eb; /* Soft gray border */
+  border-radius: 20px;
+  padding: 1.75rem;
+  min-width: 240px;
+  transition: all 0.3s ease;
+}
+.service-card:hover {
+  border-color: #8E2DE2; /* Purple */
+  transform: translateY(-6px);
+  box-shadow: 
+    0 10px 30px rgba(0, 0, 0, 0.08),
+    0 0 0 2px rgba(142, 45, 226, 0.15);
+}
+
+
+.service-card::before {
+  content: "";
+  position: absolute;
+  inset: -3px;
+  border-radius: 23px;
+  background: linear-gradient(
+    270deg,
+    #ffffff,
+    #8E2DE2,
+    #FF6A00,
+    #FFD700,
+    #ffffff
+  );
+  background-size: 400% 400%;
+  animation: gradientBorder 8s linear infinite;
+  z-index: -1;
+}
+
+.tech-logo{
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(142, 45, 226, 0.25);
+  background: rgba(142, 45, 226, 0.06);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(14, 13, 13, 0.8);
+  font-family: 'Montserrat', sans-serif;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.tech-logo:hover {
+  border-color: var(--purple);
+  background: rgba(184, 176, 191, 0.12);
+}
+/* Tech logo pill grid */
+.tech-logo-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.tech-logo-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.35rem 0.75rem;
+  border-radius: 9999px;
+  border: 1px solid rgba(142, 45, 226, 0.25);
+  background: rgba(142, 45, 226, 0.06);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: rgba(255, 255, 255, 0.8);
+  font-family: 'Montserrat', sans-serif;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.tech-logo-pill:hover {
+  border-color: var(--purple);
+  background: rgba(142, 45, 226, 0.12);
+}
+
+/* Stat number — bigger and bolder */
+.stat-number {
+  font-family: 'Lora', serif;
+  font-size: 4rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--purple);
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 768px) {
+  .stat-number {
+    font-size: 5rem;
+  }
+}
+
+/* ─────────────────────────────────────────
+   Fade-in animations
+   ───────────────────────────────────────── */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in-up {
+  animation: fadeInUp 0.75s ease-out both;
+}
+
+.delay-100 {
+  animation-delay: 0.1s;
+}
+
+.delay-200 {
+  animation-delay: 0.2s;
+}
+
+.delay-300 {
+  animation-delay: 0.3s;
+}
+
+.delay-400 {
+  animation-delay: 0.4s;
+}
+
+.delay-500 {
+  animation-delay: 0.5s;
+}
+
+/* ─────────────────────────────────────────
+   Animated mesh background (hero)
+   ───────────────────────────────────────── */
+@keyframes meshA {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+
+  50% {
+    transform: translate(6%, -10%) scale(1.12);
+  }
+
+  100% {
+    transform: translate(-5%, 8%) scale(0.97);
+  }
+}
+
+@keyframes meshB {
+  0% {
+    transform: translate(0%, 0%) scale(1);
+  }
+
+  50% {
+    transform: translate(-8%, 6%) scale(1.08);
+  }
+
+  100% {
+    transform: translate(10%, -5%) scale(1.04);
+  }
+}
+
+.mesh-blob-a {
+  animation: meshA 20s ease-in-out infinite alternate;
+}
+
+.mesh-blob-b {
+  animation: meshB 24s ease-in-out infinite alternate;
+}
+
+/* ─────────────────────────────────────────
+   Scrollbar
+   ───────────────────────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--purple);
+  border-radius: 3px;
+}
